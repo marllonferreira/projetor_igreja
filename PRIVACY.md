@@ -37,7 +37,6 @@ A extensão solicita apenas as permissões estritamente necessárias para suas f
 | :--- | :--- |
 | `storage` e `unlimitedStorage` | Salvar localmente as preferências de tema, configurações de projeção e textos da Bíblia para acesso offline. |
 | `tabs` e `activeTab` | Identificar a aba onde o telão do projetor foi aberto para enviar comandos de controle (como avançar vídeos na playlist ou trocar slides). |
-| `scripting` | Permitir a comunicação e a injeção do script de controle e limpeza de interface na aba do player do YouTube. |
 | `system.display` | Identificar monitores físicos conectados (resolução e coordenadas) para posicionar a janela do projetor automaticamente na segunda tela ou projetor. |
 
 ---
