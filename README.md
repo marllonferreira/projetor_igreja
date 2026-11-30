@@ -4,7 +4,8 @@
   <img src="doc/icon.png" width="100" height="100" alt="Projetor Igreja">
   <br><br>
   <p>
-    <img src="https://img.shields.io/badge/vers%C3%A3o-3.8-blue.svg" alt="Versão">
+    <img src="https://img.shields.io/badge/vers%C3%A3o-3.8.2-blue.svg" alt="Versão">
+    <a href="https://chromewebstore.google.com/detail/projetor-igreja/enfkidalhbngabdajoohllaoghhpgfgg" target="_blank"><img src="https://img.shields.io/badge/Chrome%20Web%20Store-Instalar%20Extens%C3%A3o-4285F4?style=flat&logo=googlechrome&logoColor=white" alt="Chrome Web Store"></a>
     <img src="https://img.shields.io/badge/plataforma-Chrome%20Extension-4285F4.svg" alt="Plataforma">
     <img src="https://img.shields.io/badge/HTML5%20|%20CSS3%20|%20JS-Vanilla-F7DF1E.svg" alt="Tecnologias">
     <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg" alt="Licença"></a>
@@ -66,19 +67,16 @@ Uma extensão para navegadores baseados em Chromium (Google Chrome, Edge, Brave)
 - **Gerenciamento Inteligente de Telão:** Botão para abrir o telão em uma janela limpa, com detecção automática do monitor secundário e opção de iniciar já em Fullscreen. A extensão **impede a abertura de múltiplos telões** se o telão já estiver aberto, ela exibe um aviso e coloca a janela existente em foco.
 - **🖼️ Tela de Espera / Logotipo da Congregação:** Permite definir uma imagem ou logotipo oficial da igreja local para ser exibido automaticamente no telão durante repouso, abertura da projeção, parada no YouTube (Stop) ou encerramento de módulos. Mantém fundo preto clássico se não houver imagem.
 - **Layout Adaptativo:** A interface do popup se ajusta automaticamente com base nos recursos habilitados nas preferências. Quando muitos itens estão visíveis ao mesmo tempo, um modo compacto é ativado para evitar barras de rolagem desnecessárias.
-- **Menu de Preferências Centralizado em 6 Abas:** Personalize a extensão profundamente através da tela de configurações com novo design simétrico em card e sistema interativo de ajuda (`[?]`):
-  - **Geral:** Frequência de busca de atualizações (3 a 30 dias).
+- **Menu de Preferências Centralizado em 5 Abas:** Personalize a extensão profundamente através da tela de configurações com novo design simétrico em card e sistema interativo de ajuda (`[?]`):
   - **Telão:** Monitor alvo (automático ou manual), Tela Cheia ao abrir, Botão Fechar Telão, resolução padrão e configuração da Tela de Espera / Logotipo.
   - **YouTube:** Ative ou desative itens da interface (Botão Parar, Tela Cheia, Controles de Volume, Barra de Progresso, Lista de Reprodução), funções de proteção da aba principal (Mudo Automático e Pausar Automaticamente) e Escurecer Anúncios no Telão (Modo Cortina).
   - **Bíblia:** Defina a cor padrão do texto, o nível de zoom inicial e escolha quais traduções ficarão visíveis no seletor principal.
   - **Mídia:** Ative a memorização das imagens importadas para não perdê-las ao fechar o navegador.
   - **Time:** Configure a cor do texto, tamanho da fonte, alinhamento e Alerta Visual com tempo de aviso em minutos.
 - **Armazenamento Seguro:** As imagens carregadas na mídia ficam salvas no armazenamento local, permitindo carregar várias imagens em alta resolução sem perda de dados entre sessões.
-- **📊 Contador de Anúncios da Sessão e Relatório:** Quer saber quantas propagandas foram evitadas durante o culto? Clique no ícone de informação (**ℹ️**) no topo da extensão (aba **Sobre**) para visualizar o item *"Anúncios pulados nesta sessão: X"*, que rastreia individualmente cada anúncio pulado no telão (incluindo sequências de "1 de 2" e "2 de 2"). Clicando sobre o número exibido, a extensão gera e baixa automaticamente um relatório em texto (`.txt`) com a data, horário e histórico de cada interceptação. O contador é limpo automaticamente ao fechar o telão.
-- **🔔 Notificação Inteligente de Atualização:** O sistema de atualização funciona em duas camadas complementares:
-  - **Toast na página:** Quando o agendamento detecta uma nova versão, um aviso flutuante e elegante aparece diretamente na página que você está navegando (ex: YouTube), compatível com o tema Claro e Escuro do sistema.
-  - **Badge no Popup:** A cada vez que a extensão é aberta, o sistema compara a versão instalada com a versão remota já salva localmente. Se houver atualização, uma **bolinha vermelha pulsante** aparece sobre o ícone de informações (ℹ️) e o aviso com o botão "Ver Detalhes" já é exibido automaticamente na aba **Sobre**, sem precisar clicar em "Verificar". Ao atualizar a extensão, o badge desaparece automaticamente.
-  - **Histórico de Lançamento na Aba Sobre:** Você pode consultar a qualquer momento as notas completas da versão atual instalada acessando o botão "📋 Ver Notas" ou ir diretamente ao repositório usando o botão "🔗 Documentação", ambos acessíveis no painel Sobre a extensão.
+- **📊 Contador de Anúncios e Modal de Histórico:** Quer saber quantas propagandas foram evitadas durante o culto? Clique no ícone de informação (**ℹ️**) no topo da extensão (aba **Sobre**) para visualizar o item *"Anúncios no telão: X pulados"*, que rastreia individualmente cada anúncio pulado no telão (incluindo sequências de "1 de 2" e "2 de 2"). Clicando sobre o número, a extensão abre um modal dinâmico e elegante com a data, horário e histórico de cada interceptação, além de um botão prático para copiar o relatório para a área de transferência. O contador é limpo automaticamente ao fechar o telão.
+- **🔄 Atualizações Automáticas via Chrome Web Store:** Com a instalação oficial pela loja do Chrome, a extensão recebe correções e melhorias automaticamente e de forma transparente pelo navegador.
+- **Navegação e Notas na Aba Sobre:** Você pode consultar a qualquer momento as notas completas de todas as versões acessando o botão "📋 Notas de Lançamento (Releases)" ou ir diretamente ao repositório usando o botão "🔗 Repositório e Código-Fonte", ambos perfeitamente integrados ao painel Sobre a extensão.
 
 ---
 
@@ -122,24 +120,47 @@ Uma extensão para navegadores baseados em Chromium (Google Chrome, Edge, Brave)
 
 ## 📦 Como Instalar a Extensão
 
-> 🎥 Prefere assistir? Veja o [**vídeo de instalação completo**](https://youtu.be/UQUzIZWk8N4) no YouTube.
+### ⭐ Método Oficial e Recomendado: Chrome Web Store (1 Clique)
 
-1. **Baixe os arquivos:** Na lateral direita da página, procure pela seção **Releases**. Clique na versão mais recente. Role até o final da página e faça o download do arquivo `projetor_igreja.zip`. Após baixar, extraia os arquivos no seu computador.
+A maneira mais rápida, segura e prática de instalar o **Projetor Igreja** é diretamente pela loja oficial de extensões do Google Chrome:
+
+<div align="center">
+  <br>
+  <a href="https://chromewebstore.google.com/detail/projetor-igreja/enfkidalhbngabdajoohllaoghhpgfgg" target="_blank">
+    <img src="https://img.shields.io/badge/Instalar%20no%20Google%20Chrome-Chrome%20Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Instalar na Chrome Web Store" height="46">
+  </a>
+  <br><br>
+</div>
+
+1. Acesse a página do [**Projetor Igreja na Chrome Web Store**](https://chromewebstore.google.com/detail/projetor-igreja/enfkidalhbngabdajoohllaoghhpgfgg).
+2. Clique no botão **"Usar no Chrome"** (ou "Adicionar ao Chrome").
+3. Confirme clicando em **"Adicionar extensão"**.
+4. **Fixe o ícone:** Clique no ícone de "quebra-cabeça" 🧩 na barra superior do navegador e clique no botão de fixar (pin) ao lado do Projetor Igreja.
+
+> 💡 **Vantagem:** Instalando pela loja, você recebe todas as atualizações futuras de forma 100% automática pelo navegador, sem precisar reinstalar arquivos!
+
+---
+
+### 🛠️ Método Alternativo: Instalação Manual (Modo Desenvolvedor)
+
+Ideal para testes locais, congregações sem acesso frequente à internet ou desenvolvedores que desejam executar o código-fonte avulso:
+
+> 🎥 Prefere assistir? Veja o [**vídeo de instalação manual completo**](https://youtu.be/UQUzIZWk8N4) no YouTube.
+
+1. **Baixe o pacote:** Na lateral direita da página, procure pela seção **Releases**. Clique na versão mais recente e faça o download do arquivo `projetor_igreja_v3.8.2.zip`. Após baixar, extraia os arquivos em uma pasta permanente no seu computador.
 2. **Acesse as Extensões:** Abra o seu navegador (Chrome/Edge/Brave), digite na barra de endereços `chrome://extensions/` e pressione **Enter**.
 3. **Modo do Desenvolvedor:** No canto superior direito, ative a chave **"Modo do desenvolvedor"** (Developer mode).
 4. **Carregar a Extensão:** Clique no botão **"Carregar sem compactação"** (Load unpacked) no canto superior esquerdo.
-5. **Selecione a Pasta:** Navegue até a pasta da extensão (que contém o `manifest.json`) e selecione-a.
+5. **Selecione a Pasta:** Navegue até a pasta onde você extraiu a extensão (a pasta que contém o arquivo `manifest.json`) e selecione-a.
 6. **Fixe o ícone!** A extensão aparecerá na lista. Clique no ícone de "quebra-cabeça" 🧩 na barra do navegador e **fixe (pin)** o Projetor Igreja.
 
 ### 🔄 Como Atualizar a Extensão
 
-> 🎥 Prefere assistir? Veja o [**vídeo de atualização completo**](https://youtu.be/VrGopnWD7Bc) no YouTube.
-1. Quando houver uma nova versão, a extensão pode avisá-lo de duas formas:
-   - Um **aviso flutuante (Toast)** aparecerá na página que você está navegando.
-   - Uma **bolinha vermelha** aparecerá sobre o ícone ℹ️ na barra superior da extensão. Ao clicar nele (aba **Sobre**), o aviso com o botão de download já estará lá esperando.
-2. Clique em **Ver Detalhes e Baixar** para ver o que mudou e baixar o novo pacote.
-3. Extraia o conteúdo do novo arquivo `projetor_igreja.zip`, substituindo os arquivos na mesma pasta que você usou para a instalação.
-4. Vá em `chrome://extensions/` e clique no botão de **Recarregar (seta circular)** no card do Projetor Igreja. Pronto! O badge sumirá automaticamente.
+- **Instalação via Chrome Web Store:** As atualizações são 100% automáticas gerenciadas pelo próprio Google Chrome. Nenhuma ação manual é necessária.
+- **Instalação Manual (Modo Desenvolvedor):**
+  1. Baixe o novo arquivo compactado (`projetor_igreja_vX.X.X.zip`) na seção de Releases no GitHub.
+  2. Extraia o conteúdo substituindo os arquivos na mesma pasta usada na instalação anterior.
+  3. Vá em `chrome://extensions/` e clique no botão de **Recarregar (seta circular)** no card do Projetor Igreja.
 
 ## 💻 Como Usar
 

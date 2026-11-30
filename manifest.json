@@ -1,16 +1,13 @@
 {
     "manifest_version": 3,
     "name": "Projetor Igreja",
-    "version": "3.8",
+    "version": "3.8.2",
     "description": "Sistema de projeção profissional para YouTube, Bíblia, Mídia e Cronômetro em igrejas.",
     "permissions": [
         "storage",
         "unlimitedStorage",
         "tabs",
-        "scripting",
         "system.display",
-        "downloads",
-        "alarms",
         "activeTab"
     ],
     "action": {
@@ -41,8 +38,7 @@
                 "projetor_midia.html",
                 "projetor_midia.js",
                 "projetor_time.html",
-                "projetor_time.js",
-                "update.html"
+                "projetor_time.js"
             ],
             "matches": [
                 "<all_urls>"
@@ -50,13 +46,11 @@
         }
     ],
     "host_permissions": [
-        "<all_urls>",
         "https://www.youtube.com/*",
         "https://www.youtube-nocookie.com/*",
         "https://raw.githubusercontent.com/*",
         "https://cdn.jsdelivr.net/*",
-        "https://bolls.life/*",
-        "https://api.github.com/*"
+        "https://bolls.life/*"
     ],
     "content_scripts": [
         {

@@ -15,7 +15,6 @@ let currentSettings = {
     bibliaGlobalZoom: 100,
     bibliaVersoesOcultas: [],
     prefMemorizarMidia: true,
-    prefFrequenciaAtualizacao: 3,
     timeGlobalCor: '#ffffff',
     timeGlobalTamanho: 8,
     timeGlobalAlinhamento: 'center',
@@ -198,9 +197,6 @@ chrome.storage.local.get(["projetorSettings"], (result) => {
     
     aplicarVisibilidadeControles();
     if (typeof atualizarVisibilidadePlaylist === 'function') atualizarVisibilidadePlaylist();
-    
-    // Avalia silenciosamente se há atualização pendente no storage
-    evaluateUpdateStatus();
 });
 
 /**
@@ -234,11 +230,6 @@ function restaurarCamposConfiguracoesUI() {
     }
     if (document.getElementById('prefDimmingAds')) {
         document.getElementById('prefDimmingAds').checked = currentSettings.prefDimmingAds !== false;
-    }
-
-    // Geral
-    if (document.getElementById('configFrequenciaUpdate')) {
-        document.getElementById('configFrequenciaUpdate').value = currentSettings.prefFrequenciaAtualizacao || 3;
     }
 
     // Bíblia
@@ -365,23 +356,17 @@ if (document.getElementById('btnSobre')) {
             const pillVersao = document.getElementById('sobreVersaoAtual');
             if (pillVersao) pillVersao.textContent = `Versão ${versaoAtual}`;
 
-            // Mostra última checagem salva se existir
-            chrome.storage.local.get(['dadosAtualizacao', 'adLogs'], (result) => {
-                const dados = result.dadosAtualizacao;
-                if (dados && dados.ultimaChecagem) {
-                    const rowChecagem = document.getElementById('sobreUltimaChecagem');
-                    const valChecagem = document.getElementById('sobreChecagemValor');
-                    if (rowChecagem) rowChecagem.style.display = 'flex';
-                    if (valChecagem) valChecagem.textContent = dados.ultimaChecagem;
-                }
+            // Remove resquício legado de atualização antiga se existir
+            chrome.storage.local.remove(['dadosAtualizacao']);
 
-                // Preenche a contagem de anúncios bloqueados
+            // Preenche a contagem de anúncios interceptados no telão
+            chrome.storage.local.get(['adLogs'], (result) => {
                 const logsAd = result.adLogs || [];
                 const rowAd = document.getElementById('sobreAdLogsRow');
                 const valAd = document.getElementById('sobreAdLogsValor');
                 if (rowAd && valAd) {
                     if (logsAd.length > 0) {
-                        valAd.textContent = logsAd.length;
+                        valAd.textContent = `${logsAd.length} pulado(s) ↗`;
                         rowAd.style.display = 'flex';
                     } else {
                         rowAd.style.display = 'none';
@@ -407,160 +392,6 @@ function fecharSobre() {
         btnSobre.style.opacity = '';
     }
     document.getElementById('mainView').style.display = 'block';
-    // Reseta o resultado da verificação, mas preserva se houver update automático pendente
-    const resultEl = document.getElementById('sobreResult');
-    if (resultEl && !resultEl.classList.contains('tem-update')) {
-        resultEl.style.display = 'none';
-        resultEl.className = 'sobre-result';
-    }
-    const iconEl = document.getElementById('verificarIcon');
-    const textoEl = document.getElementById('verificarTexto');
-    if (iconEl) iconEl.textContent = '🔍';
-    if (textoEl) textoEl.textContent = 'Verificar Atualizações';
-    const btnVer = document.getElementById('btnVerificarAtualizacao');
-    if (btnVer) btnVer.disabled = false;
-}
-
-// ── Avaliação leve de status de atualização ao abrir popup ─────────────────────
-/**
- * Compara a versão instalada com a versão remota salva no storage.
- * Exibe ou oculta o badge sem fazer nenhuma requisição de rede.
- */
-function evaluateUpdateStatus() {
-    const versaoAtual = chrome.runtime.getManifest().version;
-    const badge = document.getElementById('badgeSobre');
-    const resultEl = document.getElementById('sobreResult');
-
-    chrome.storage.local.get(['dadosAtualizacao'], (result) => {
-        const dados = result.dadosAtualizacao;
-
-        if (!dados || !dados.versaoNova) {
-            if (badge) badge.style.display = 'none';
-            return;
-        }
-
-        const temUpdate = compararVersoesUI(dados.versaoNova, versaoAtual) > 0;
-
-        if (temUpdate) {
-            // Exibe a bolinha de notificação no ícone Sobre
-            if (badge) badge.style.display = 'block';
-
-            // Preenche automaticamente o painel Sobre com o aviso (se o sobreResult já existe no DOM)
-            if (resultEl) {
-                const updateUrl = chrome.runtime.getURL('update.html');
-                const notasPreview = dados.notas
-                    ? dados.notas.substring(0, 200) + (dados.notas.length > 200 ? '...' : '')
-                    : '';
-                resultEl.className = 'sobre-result tem-update';
-                resultEl.innerHTML = `
-                    <div class="sobre-result-title">✨ Nova versão v${dados.versaoNova} disponível!</div>
-                    ${notasPreview ? `<div class="sobre-result-notas">${notasPreview}</div>` : ''}
-                    <button class="btn-saiba-mais" id="sobreSaibaMaisAuto">📋 Ver Detalhes e Baixar</button>
-                `;
-                resultEl.style.display = 'block';
-
-                const btnSaibaMaisAuto = document.getElementById('sobreSaibaMaisAuto');
-                if (btnSaibaMaisAuto) {
-                    btnSaibaMaisAuto.addEventListener('click', () => {
-                        chrome.tabs.create({ url: updateUrl });
-                    });
-                }
-            }
-        } else {
-            // Versão já atualizada: oculta badge e limpa flag se necessário
-            if (badge) badge.style.display = 'none';
-            if (dados.temAtualizacao) {
-                // Atualiza o storage para refletir que não há mais atualização pendente
-                chrome.storage.local.set({ dadosAtualizacao: { ...dados, temAtualizacao: false } });
-            }
-        }
-    });
-}
-
-// Função auxiliar de comparação de versões (para uso no popup, independente do background)
-function compararVersoesUI(a, b) {
-    const partes = (v) => String(v).split('.').map(n => parseInt(n) || 0);
-    const pa = partes(a), pb = partes(b);
-    const len = Math.max(pa.length, pb.length);
-    for (let i = 0; i < len; i++) {
-        if ((pa[i] || 0) > (pb[i] || 0)) return 1;
-        if ((pa[i] || 0) < (pb[i] || 0)) return -1;
-    }
-    return 0;
-}
-
-// Botão "Notas da Versão" — abre update.html no modo leitura
-if (document.getElementById('btnNotasVersao')) {
-    document.getElementById('btnNotasVersao').addEventListener('click', (e) => {
-        e.preventDefault();
-        const notasUrl = chrome.runtime.getURL('update.html') + '?modo=notas';
-        chrome.tabs.create({ url: notasUrl });
-    });
-}
-
-// Botão "Verificar Atualizações" dentro do Sobre
-if (document.getElementById('btnVerificarAtualizacao')) {
-    document.getElementById('btnVerificarAtualizacao').addEventListener('click', () => {
-        const iconEl = document.getElementById('verificarIcon');
-        const textoEl = document.getElementById('verificarTexto');
-        const resultEl = document.getElementById('sobreResult');
-        const btnVer = document.getElementById('btnVerificarAtualizacao');
-
-        // Estado: carregando
-        iconEl.innerHTML = '<span class="spin-inline">⟳</span>';
-        textoEl.textContent = 'Verificando...';
-        btnVer.disabled = true;
-        resultEl.style.display = 'none';
-        resultEl.className = 'sobre-result';
-
-        chrome.runtime.sendMessage({ action: 'verificarAtualizacaoManual' }, (response) => {
-            btnVer.disabled = false;
-            iconEl.textContent = '🔍';
-            textoEl.textContent = 'Verificar Atualizações';
-
-            if (chrome.runtime.lastError || !response) {
-                resultEl.className = 'sobre-result erro';
-                resultEl.innerHTML = '<div class="sobre-result-title">⚠️ Erro ao verificar</div>Verifique sua conexão com a internet.';
-                resultEl.style.display = 'block';
-                return;
-            }
-
-            // Atualiza última checagem na UI
-            if (response.ultimaChecagem) {
-                const rowChecagem = document.getElementById('sobreUltimaChecagem');
-                const valChecagem = document.getElementById('sobreChecagemValor');
-                if (rowChecagem) rowChecagem.style.display = 'flex';
-                if (valChecagem) valChecagem.textContent = response.ultimaChecagem;
-            }
-
-            if (response.erro) {
-                resultEl.className = 'sobre-result erro';
-                resultEl.innerHTML = `<div class="sobre-result-title">⚠️ Erro ao verificar</div>${response.erro}`;
-            } else if (!response.temAtualizacao) {
-                resultEl.className = 'sobre-result atualizado';
-                resultEl.innerHTML = `<div class="sobre-result-title">✅ Você já possui a versão mais recente!</div><span style="font-size:10px; opacity:0.8;">Versão atual: v${response.versaoAtual}</span>`;
-            } else {
-                const notasPreview = response.notas
-                    ? response.notas.substring(0, 200) + (response.notas.length > 200 ? '...' : '')
-                    : '';
-                const updateUrl = chrome.runtime.getURL('update.html');
-                resultEl.className = 'sobre-result tem-update';
-                resultEl.innerHTML = `
-                    <div class="sobre-result-title">✨ Nova versão v${response.versaoNova} disponível!</div>
-                    ${notasPreview ? `<div class="sobre-result-notas">${notasPreview}</div>` : ''}
-                    <button class="btn-saiba-mais" id="sobreSaibaMais">🔗 Ver Detalhes e Baixar</button>
-                `;
-                resultEl.style.display = 'block';
-                const btnSaibaMais = document.getElementById('sobreSaibaMais');
-                if (btnSaibaMais) {
-                    btnSaibaMais.addEventListener('click', () => {
-                        chrome.tabs.create({ url: updateUrl });
-                    });
-                }
-            }
-            resultEl.style.display = 'block';
-        });
-    });
 }
 
 if (document.getElementById('configFullscreen')) {
@@ -622,10 +453,6 @@ if (document.getElementById('btnSaveSettings')) {
 
         if (document.getElementById('prefMemorizarMidia')) {
             currentSettings.prefMemorizarMidia = document.getElementById('prefMemorizarMidia').checked;
-        }
-
-        if (document.getElementById('configFrequenciaUpdate')) {
-            currentSettings.prefFrequenciaAtualizacao = parseInt(document.getElementById('configFrequenciaUpdate').value) || 3;
         }
 
         if (document.getElementById('timeCor')) {
@@ -3185,26 +3012,108 @@ function abrirNovaJanelaTime(url, config) {
     }
 }
 
-// ── Botão de Download de Logs de Anúncios na aba Sobre ──
+// ── Modal de Histórico de Anúncios Pulados na aba Sobre ──
+function abrirModalAdLogs() {
+    const overlay = document.getElementById('adLogsModalOverlay');
+    const listEl = document.getElementById('adLogsModalList');
+    const badgeEl = document.getElementById('adLogsModalBadge');
+    if (!overlay || !listEl) return;
+
+    chrome.storage.local.get(['adLogs'], (result) => {
+        const logs = result.adLogs || [];
+        if (badgeEl) badgeEl.textContent = logs.length;
+
+        listEl.innerHTML = '';
+
+        if (logs.length === 0) {
+            const emptyEl = document.createElement('div');
+            emptyEl.className = 'ad-log-empty';
+            emptyEl.textContent = 'Nenhum anúncio interceptado nesta sessão do telão.';
+            listEl.appendChild(emptyEl);
+        } else {
+            // Exibe os mais recentes no topo
+            const logsInvertidos = [...logs].reverse();
+            logsInvertidos.forEach((log) => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'ad-log-item';
+
+                // Tenta separar timestamp de ação: "[dd/mm/aaaa hh:mm:ss] Ação: ..."
+                let hora = '';
+                let texto = log;
+                const match = log.match(/^\[(.*?)\]\s*(.*)$/);
+                if (match) {
+                    hora = match[1];
+                    texto = match[2];
+                }
+
+                if (hora) {
+                    const timeEl = document.createElement('span');
+                    timeEl.className = 'ad-log-time';
+                    timeEl.textContent = `🕒 ${hora}`;
+                    itemEl.appendChild(timeEl);
+                }
+
+                const textEl = document.createElement('div');
+                textEl.className = 'ad-log-text';
+                textEl.textContent = texto;
+                itemEl.appendChild(textEl);
+
+                listEl.appendChild(itemEl);
+            });
+        }
+
+        overlay.style.display = 'flex';
+    });
+}
+
+function fecharModalAdLogs() {
+    const overlay = document.getElementById('adLogsModalOverlay');
+    if (overlay) overlay.style.display = 'none';
+}
+
 if (document.getElementById('sobreAdLogsValor')) {
     document.getElementById('sobreAdLogsValor').addEventListener('click', () => {
+        abrirModalAdLogs();
+    });
+}
+
+if (document.getElementById('btnCloseAdLogsModal')) {
+    document.getElementById('btnCloseAdLogsModal').addEventListener('click', fecharModalAdLogs);
+}
+
+if (document.getElementById('btnFecharAdLogsModal')) {
+    document.getElementById('btnFecharAdLogsModal').addEventListener('click', fecharModalAdLogs);
+}
+
+const adLogsOverlayEl = document.getElementById('adLogsModalOverlay');
+if (adLogsOverlayEl) {
+    adLogsOverlayEl.addEventListener('click', (e) => {
+        if (e.target === adLogsOverlayEl) {
+            fecharModalAdLogs();
+        }
+    });
+}
+
+if (document.getElementById('btnCopiarAdLogs')) {
+    document.getElementById('btnCopiarAdLogs').addEventListener('click', () => {
         chrome.storage.local.get(['adLogs'], (result) => {
             const logs = result.adLogs || [];
-            if (logs.length === 0) return; // Não faz nada se não houver logs
-            
-            // Adiciona um cabeçalho bonitinho no TXT
-            const cabecalho = "=== HISTÓRICO DE ANÚNCIOS PULADOS (SESSÃO ATUAL) ===\n\n";
-            const conteudo = cabecalho + logs.join('\n');
-            
-            const blob = new Blob([conteudo], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            
-            chrome.downloads.download({
-                url: url,
-                filename: 'projetor_igreja_ads_log.txt',
-                saveAs: true
-            }, () => {
-                mostrarAviso("✅ Logs baixados com sucesso!");
+            if (logs.length === 0) return;
+
+            const cabecalho = `=== HISTÓRICO DE ANÚNCIOS PULADOS (PROJETOR IGREJA) ===\nTotal de interceptações: ${logs.length}\n\n`;
+            const textoParaCopiar = cabecalho + logs.join('\n');
+
+            navigator.clipboard.writeText(textoParaCopiar).then(() => {
+                const btnTexto = document.getElementById('btnCopiarAdLogsTexto');
+                if (btnTexto) {
+                    const textoOriginal = btnTexto.textContent;
+                    btnTexto.textContent = '✅ Copiado!';
+                    setTimeout(() => {
+                        btnTexto.textContent = textoOriginal;
+                    }, 1800);
+                }
+            }).catch(() => {
+                mostrarAviso("Não foi possível copiar.");
             });
         });
     });
@@ -3342,5 +3251,6 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         fecharInfoTooltip();
+        fecharModalAdLogs();
     }
 });

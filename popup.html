@@ -340,11 +340,10 @@
             </div>
         </div>
 
-        <!-- Card das Abas de Configurações (6 abas em 2 linhas simétricas de 3) -->
+        <!-- Card das Abas de Configurações (5 abas simétricas) -->
         <div class="config-tabs-card">
             <div class="config-tabs">
-                <div class="tab-btn active config-tab-btn" data-target="config-geral">⚙️ Geral</div>
-                <div class="tab-btn config-tab-btn" data-target="config-telao">🖥️ Telão</div>
+                <div class="tab-btn active config-tab-btn" data-target="config-telao">🖥️ Telão</div>
                 <div class="tab-btn config-tab-btn" data-target="config-youtube"><span
                         style="color: #e74c3c; margin-right: 2px;">▶</span> YouTube</div>
                 <div class="tab-btn config-tab-btn" data-target="config-biblia">📖 Bíblia</div>
@@ -353,22 +352,8 @@
             </div>
         </div>
 
-        <!-- Aba Geral (notificações e sistema) -->
-        <div id="config-geral" class="tab-content active config-tab-content"
-            style="padding-top: 6px; margin-bottom: 6px;">
-            <div class="form-group" style="margin-bottom: 6px;">
-                <label for="configFrequenciaUpdate">Notificar atualizações a cada:</label>
-                <select id="configFrequenciaUpdate" class="form-control">
-                    <option value="3">3 dias</option>
-                    <option value="7">7 dias (1 semana)</option>
-                    <option value="15">15 dias</option>
-                    <option value="30">30 dias (1 mês)</option>
-                </select>
-            </div>
-        </div>
-
         <!-- Aba Telão (Monitor, Resolução, Tela Cheia e Fechar) -->
-        <div id="config-telao" class="tab-content config-tab-content"
+        <div id="config-telao" class="tab-content active config-tab-content"
             style="padding-top: 6px; margin-bottom: 6px;">
             <div class="form-group" style="margin-bottom: 6px;">
                 <label for="configMonitor">Monitor Alvo:</label>
@@ -573,44 +558,57 @@
         </div>
 
         <div class="sobre-info-row">
+            <span class="sobre-info-label">Distribuição</span>
+            <span class="sobre-info-value" style="color: var(--accent);">Chrome Web Store</span>
+        </div>
+        <div class="sobre-info-row">
             <span class="sobre-info-label">Desenvolvedor</span>
             <span class="sobre-info-value">Marllon Ferreira</span>
         </div>
-        <div class="sobre-info-row">
-            <span class="sobre-info-label">Repositório</span>
-            <a href="https://github.com/marllonferreira/projetor_igreja" target="_blank"
-                class="sobre-info-value sobre-link-repo">GitHub ↗</a>
-        </div>
-        <div class="sobre-info-row" id="sobreUltimaChecagem" style="display:none;">
-            <span class="sobre-info-label">Última verificação</span>
-            <span class="sobre-info-value" id="sobreChecagemValor">—</span>
-        </div>
-
         <div class="sobre-info-row" id="sobreAdLogsRow" style="display:none;">
-            <span class="sobre-info-label" title="Total de anúncios interceptados durante o uso do telão">Anúncios
-                pulados nesta sessão</span>
+            <span class="sobre-info-label" title="Total de anúncios interceptados durante o uso do telão">Anúncios no telão</span>
             <span class="sobre-info-value" id="sobreAdLogsValor"
-                style="color: var(--accent); cursor: pointer; text-decoration: underline;"
-                title="Clique para baixar o histórico">0</span>
+                style="color: var(--accent); cursor: pointer; text-decoration: underline; font-weight: 700;"
+                title="Clique para ver o histórico detalhado">0 pulados ↗</span>
         </div>
 
-        <div style="display: flex; gap: 8px; margin-top: 12px;">
-            <a id="btnNotasVersao" href="#" class="sobre-link-btn">
-                <span>📋 Ver Notas</span>
+        <div class="sobre-botoes-grid">
+            <a href="https://github.com/marllonferreira/projetor_igreja/releases" target="_blank" id="btnNotasVersao"
+                class="sobre-link-btn" title="Ver detalhes e novidades de cada versão no GitHub">
+                <span>📋 Notas de Lançamento (Releases) ↗</span>
             </a>
             <a href="https://github.com/marllonferreira/projetor_igreja" target="_blank" id="btnGitHub"
-                class="sobre-link-btn">
-                <span>🔗 Documentação</span>
+                class="sobre-link-btn" title="Acessar o código-fonte oficial no GitHub">
+                <span>🔗 Repositório e Código-Fonte ↗</span>
             </a>
         </div>
+    </div>
 
-        <button class="btn btn-verificar" id="btnVerificarAtualizacao" style="margin-top: 8px;">
-            <span id="verificarIcon">🔍</span>
-            <span id="verificarTexto">Verificar Atualizações</span>
-        </button>
-
-        <!-- Resultado da verificação -->
-        <div class="sobre-result" id="sobreResult"></div>
+    <!-- Modal Histórico de Anúncios Pulados -->
+    <div id="adLogsModalOverlay" class="modal-overlay" style="display: none;">
+        <div class="ad-logs-modal-card">
+            <div class="ad-logs-modal-header">
+                <div class="ad-logs-modal-title">
+                    <span>🛡️ Anúncios Pulados</span>
+                    <span id="adLogsModalBadge" class="ad-logs-count-badge">0</span>
+                </div>
+                <button type="button" id="btnCloseAdLogsModal" class="btn-close-modal" title="Fechar">✕</button>
+            </div>
+            <div class="ad-logs-modal-desc">
+                Registro dos anúncios interceptados pelo telão nesta sessão (reinicia ao encerrar a projeção):
+            </div>
+            <div id="adLogsModalList" class="ad-logs-list">
+                <!-- Preenchido via JavaScript -->
+            </div>
+            <div class="ad-logs-modal-footer">
+                <button type="button" class="btn btn-encerrar" id="btnCopiarAdLogs" style="flex: 1; padding: 6px 10px; font-size: 11px;">
+                    <span id="btnCopiarAdLogsTexto">📋 Copiar</span>
+                </button>
+                <button type="button" class="btn btn-abrir" id="btnFecharAdLogsModal" style="flex: 1; padding: 6px 10px; font-size: 11px; background: var(--accent); border-color: var(--accent); color: #fff;">
+                    <span>Fechar</span>
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- Confirm Modal -->

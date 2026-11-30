@@ -1,40 +1,48 @@
-Como Instalar a Extensão
-=========================
+Como Instalar a Extensão - Projetor Igreja
+==========================================
 
-Prefere assistir? Veja o video de instalação completo no YouTube:
+MÉTODO RECOMENDADO (OFICIAL) - CHROME WEB STORE:
+------------------------------------------------
+A forma mais rápida, segura e com atualizações automáticas é instalar diretamente pela loja:
+→ https://chromewebstore.google.com/detail/projetor-igreja/enfkidalhbngabdajoohllaoghhpgfgg
+
+1. Acesse o link oficial acima no Google Chrome (ou Brave / Microsoft Edge).
+2. Clique no botão "Usar no Chrome" (ou "Adicionar ao Chrome") e confirme em "Adicionar extensão".
+3. Clique no ícone de quebra-cabeça na barra do navegador e fixe (pin) o Projetor Igreja para acesso rápido.
+Pronto! Com este método, a extensão receberá todas as atualizações e correções de forma 100% automática pelo navegador.
+
+
+MÉTODO ALTERNATIVO (MANUAL NO MODO DESENVOLVEDOR):
+--------------------------------------------------
+Ideal para testes locais, ambientes offline ou operadores que utilizam o pacote avulso do GitHub.
+
+Prefere assistir? Veja o vídeo de instalação no YouTube:
 → https://youtu.be/UQUzIZWk8N4
 
-Como a extensão será instalada de forma local, siga o passo a passo seguro abaixo:
+1. Baixe os arquivos: Baixe o pacote compactado (projetor_igreja_vX.X.X.zip) na seção de Releases do GitHub e extraia em uma pasta permanente de sua preferência.
+2. Acesse as Extensões: Abra seu navegador (Chrome, Edge ou Brave), digite na barra chrome://extensions/ e pressione Enter.
+3. Modo do Desenvolvedor: No canto superior direito, ative a chave "Modo do desenvolvedor".
+4. Carregar a Extensão: Clique no botão "Carregar sem compactação" (Load unpacked) no canto superior esquerdo.
+5. Selecione a Pasta: Escolha a pasta onde você extraiu a extensão (onde fica o arquivo manifest.json).
+6. Fixe o ícone: Clique no ícone de quebra-cabeça na barra e fixe o Projetor Igreja.
 
-1. Baixe os arquivos: Faça o download do código-fonte ou clone este repositório no seu computador e extraia os arquivos para uma pasta segura de sua escolha.
-2. Acesse as Extensões: Abra o seu navegador Chrome, Edge ou Brave, digite na barra de endereços chrome://extensions/ (ou edge://extensions/) e pressione Enter.
-3. Modo do Desenvolvedor: No canto superior direito da tela de extensões, ative a chave ou botão chamado "Modo do desenvolvedor" (Developer mode).
-4. Carregar a Extensão: Clique no botão "Carregar sem compactação" (Load unpacked) que aparecerá no canto superior esquerdo.
-5. Selecione a Pasta: Navegue até a pasta onde você salvou ou extraiu os arquivos da extensão (a pasta que contém o arquivo manifest.json) e selecione-a.
-6. Tudo pronto! A extensão Projetor Igreja aparecerá na sua lista. Para facilitar o uso, clique no ícone de "quebra-cabeça" na barra superior do navegador e fixe (pin) o ícone da extensão para que ele fique sempre visível.
 
-Como Atualizar a Extensão
---------------------------
-
-Prefere assistir? Veja o video de atualização completo no YouTube:
-→ https://youtu.be/VrGopnWD7Bc
-
-1. A extensão possui um sistema de Atualização Automática Inteligente. Quando houver uma nova versão, ela exibirá uma notificação direto na sua tela!
-2. Clique no botão "Saiba Mais" na notificação para ver o que mudou e faça o download da nova versão (arquivo .zip).
-3. Extraia o conteúdo do novo arquivo .zip por cima dos arquivos antigos, substituindo-os na mesma pasta usada para a instalação.
-4. Volte em chrome://extensions/ e clique no botão de Recarregar (seta circular em formato de ciclo) no card do Projetor Igreja. Pronto! Sua extensão já está na versão mais nova.
+Como Atualizar no Método Manual:
+--------------------------------
+1. Baixe o novo arquivo .zip na seção de Releases do GitHub.
+2. Extraia o conteúdo por cima dos arquivos da pasta onde a extensão já estava instalada.
+3. Volte em chrome://extensions/ e clique no botão de Recarregar (seta circular) no card do Projetor Igreja.
 
 
 Como Usar
 =========
-
 Quer ver o projeto funcionando antes de começar? Assista à apresentação:
 → https://youtu.be/hCt7P8F9ORo
 
 1. Clique no ícone da extensão na sua barra superior.
-2. Clique no botão "Abrir Telão". Isso abrirá uma janela limpa, que você pode arrastar para o seu segundo monitor (telão).
-3. Na sua janela principal, navegue normalmente pelo YouTube e encontre o vídeo desejado.
-4. Abra o vídeo, clique no ícone da extensão novamente e escolha "Projetar Vídeo Atual".
-5. O vídeo será automaticamente enviado e aberto na janela do projetor.
-6. Use os controles de Play, Pause, Stop, Tela Cheia, Volume e a nova Barra de Progresso no popup da extensão para manipular o vídeo remotamente, sem precisar clicar no telão.
-7. (Dica) Você pode clicar no ícone de "Engrenagem" para abrir as Preferências e ocultar botões que não utilize muito, deixando a interface mais minimalista!
+2. Clique no botão "Abrir Telão". Isso abrirá uma janela limpa no seu monitor secundário (telão).
+3. Para YouTube: Abra um vídeo no YouTube, selecione a aba YouTube no popup e clique em "Projetar Atual".
+4. Para Bíblia: Selecione a aba Bíblia, escolha a tradução, livro, capítulo e versículos, e clique em "Projetar".
+5. Para Mídia: Selecione a aba Mídia, carregue imagens e clique sobre a miniatura desejada.
+6. Para Time: Configure timers regressivos ou cronômetros na aba Time e dispare para o telão.
+7. (Dica) Você pode clicar no ícone de "Engrenagem" para abrir as Preferências e personalizar a exibição.
