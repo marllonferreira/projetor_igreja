@@ -14,7 +14,7 @@ let currentSettings = {
     bibliaGlobalCor: '#ffffff',
     bibliaGlobalZoom: 100,
     bibliaVersoesOcultas: [],
-    prefMemorizarMidia: true,
+    prefMemorizarMidia: false,
     timeGlobalCor: '#ffffff',
     timeGlobalTamanho: 8,
     timeGlobalAlinhamento: 'center',
@@ -246,7 +246,7 @@ function restaurarCamposConfiguracoesUI() {
 
     // Mídia
     if (document.getElementById('prefMemorizarMidia')) {
-        document.getElementById('prefMemorizarMidia').checked = currentSettings.prefMemorizarMidia !== false;
+        document.getElementById('prefMemorizarMidia').checked = Boolean(currentSettings.prefMemorizarMidia);
     }
 
     // Time
@@ -990,6 +990,44 @@ function formatTime(seconds) {
 
 let isAdAtivoNoPopup = false;
 
+/**
+ * Aplica efeito de letreiro deslizante apenas se o texto ultrapassar a largura visível.
+ * Não reinicia a animação caso o texto já seja o mesmo.
+ */
+function aplicarMarqueeSeNecessario(containerEl, texto) {
+    if (!containerEl) return;
+    if (containerEl.dataset.marqueeText === texto && containerEl.querySelector('.marquee-inner')) {
+        return;
+    }
+
+    containerEl.dataset.marqueeText = texto;
+    containerEl.classList.add('marquee-container');
+    containerEl.classList.remove('is-marquee');
+    containerEl.style.removeProperty('--marquee-offset');
+    containerEl.style.removeProperty('--marquee-duration');
+
+    containerEl.innerHTML = '';
+    const inner = document.createElement('span');
+    inner.className = 'marquee-inner';
+    inner.textContent = texto;
+    containerEl.appendChild(inner);
+
+    requestAnimationFrame(() => {
+        if (!containerEl.isConnected) return;
+        const containerW = containerEl.clientWidth;
+        const textW = inner.scrollWidth;
+        const excesso = textW - containerW;
+
+        if (containerW > 0 && excesso > 2) {
+            const deslocamento = -(excesso + 6);
+            const duracao = Math.max(6, Math.min(20, 4.5 + excesso * 0.045));
+            containerEl.style.setProperty('--marquee-offset', `${deslocamento}px`);
+            containerEl.style.setProperty('--marquee-duration', `${duracao.toFixed(1)}s`);
+            containerEl.classList.add('is-marquee');
+        }
+    });
+}
+
 // Atualiza a barra de progresso do vídeo
 function atualizarProgresso(currentTime, duration, title = "", isInitialLoad = false) {
     const slider = document.getElementById('progressSlider');
@@ -1000,11 +1038,11 @@ function atualizarProgresso(currentTime, duration, title = "", isInitialLoad = f
         if (title) {
             // Remove numerações iniciais do título (ex: "01 - ", "(3) ") igual à playlist
             const tituloLimpo = title.replace(/^\s*[\(\[]?\d{1,3}[\)\]]?\s*[-–—\.:]?\s*/u, '').trim() || title;
-            titleLabel.textContent = tituloLimpo;
             titleLabel.title = tituloLimpo; // tooltip com nome completo limpo
+            aplicarMarqueeSeNecessario(titleLabel, tituloLimpo);
         } else if (!currentTime && !duration) {
-            titleLabel.textContent = 'Nenhum vídeo carregado';
             titleLabel.title = '';
+            aplicarMarqueeSeNecessario(titleLabel, 'Nenhum vídeo carregado');
         }
         // Se houver anúncio ativo, mantém o título oculto para não ocupar espaço vertical extra
         if (isAdAtivoNoPopup) {
@@ -1997,8 +2035,24 @@ chrome.storage.local.get(['midiaState'], (result) => {
             document.getElementById('midiaZoomLabel').textContent = Math.round(midiaZoom * 100) + '%';
         }
         reconstruirGaleria();
+    } else {
+        atualizarVisibilidadeMidiaUI();
     }
 });
+
+/** Controla visibilidade de galeria, botão limpar e controles da aba Mídia conforme estado atual */
+function atualizarVisibilidadeMidiaUI() {
+    const temImagens = midiaList.length > 0;
+    const temProjecaoAtiva = temImagens && midiaCurrentIndex >= 0 && midiaCurrentIndex < midiaList.length;
+
+    const btnLimpar = document.getElementById('midiaLimparTudo');
+    const gallery = document.getElementById('midiaGallery');
+    const controls = document.getElementById('midiaControls');
+
+    if (btnLimpar) btnLimpar.style.display = temImagens ? 'flex' : 'none';
+    if (gallery) gallery.style.display = temImagens ? 'grid' : 'none';
+    if (controls) controls.style.display = temProjecaoAtiva ? 'block' : 'none';
+}
 
 function salvarMidiaState() {
     chrome.storage.local.set({
@@ -2017,6 +2071,7 @@ function reconstruirGaleria() {
     gallery.innerHTML = '';
     midiaList.forEach((item, idx) => adicionarItemGaleria(item, idx));
     atualizarSelecaoGaleria();
+    atualizarVisibilidadeMidiaUI();
 }
 
 function adicionarItemGaleria(item, idx) {
@@ -2039,7 +2094,11 @@ function adicionarItemGaleria(item, idx) {
     removeBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         midiaList.splice(idx, 1);
-        if (midiaCurrentIndex >= midiaList.length) midiaCurrentIndex = midiaList.length - 1;
+        if (idx === midiaCurrentIndex) {
+            midiaCurrentIndex = -1;
+        } else if (idx < midiaCurrentIndex) {
+            midiaCurrentIndex--;
+        }
         salvarMidiaState();
         reconstruirGaleria();
     });
@@ -2057,6 +2116,7 @@ function adicionarItemGaleria(item, idx) {
         }
         salvarMidiaState();
         atualizarSelecaoGaleria();
+        atualizarVisibilidadeMidiaUI();
         projetarMidiaAtual();
     });
 
@@ -2085,6 +2145,7 @@ function carregarArquivos(files) {
             loaded++;
             if (loaded === imageFiles.length) {
                 salvarMidiaState();
+                atualizarVisibilidadeMidiaUI();
             }
         };
         reader.readAsDataURL(file);
@@ -2151,6 +2212,7 @@ if (document.getElementById('midiaLimparTudo')) {
             midiaCurrentIndex = -1;
             document.getElementById('midiaGallery').innerHTML = '';
             salvarMidiaState();
+            atualizarVisibilidadeMidiaUI();
             // Encerrar a apresentação de mídia se houver algo rolando
             chrome.storage.local.get(['projetorTabId'], (result) => {
                 const tabId = result.projetorTabId;
@@ -2239,6 +2301,7 @@ if (document.getElementById('midiaRemoverTelao')) {
         midiaCurrentIndex = -1;
         salvarMidiaState();
         atualizarSelecaoGaleria();
+        atualizarVisibilidadeMidiaUI();
     });
 }
 

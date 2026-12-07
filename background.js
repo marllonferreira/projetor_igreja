@@ -115,10 +115,10 @@ chrome.runtime.onStartup.addListener(() => {
 
     chrome.storage.local.get(["projetorSettings"], (result) => {
         const settings = result.projetorSettings || {};
-        // Se a opção não existir, assumimos true (padrão)
-        if (settings.prefMemorizarMidia === false) {
+        // Por padrão (false / undefined), limpa a galeria ao reiniciar o navegador
+        if (!settings.prefMemorizarMidia) {
             chrome.storage.local.remove("midiaState");
-            console.log("Background: Galeria de mídias limpa ao iniciar (prefMemorizarMidia = false)");
+            console.log("Background: Galeria de mídias limpa ao iniciar (prefMemorizarMidia desativado)");
         }
     });
 });

@@ -1445,6 +1445,59 @@ select.form-control {
     font-weight: 600;
 }
 
+/* ── Letreiro Deslizante Inteligente (Marquee Condicional) ── */
+.marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.marquee-container.is-marquee {
+    text-overflow: clip;
+}
+
+.marquee-inner {
+    display: inline-block;
+    will-change: transform;
+}
+
+.marquee-container.is-marquee .marquee-inner {
+    animation: marqueeSlide var(--marquee-duration, 8s) linear infinite;
+}
+
+.marquee-container.is-marquee:hover {
+    text-overflow: ellipsis;
+}
+
+.marquee-container.is-marquee:hover .marquee-inner {
+    animation: none !important;
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+}
+
+@keyframes marqueeSlide {
+    0%, 18% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    68%, 83% {
+        transform: translateX(var(--marquee-offset, 0px));
+        opacity: 1;
+    }
+    90% {
+        transform: translateX(var(--marquee-offset, 0px));
+        opacity: 0;
+    }
+    91% {
+        transform: translateX(0);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
 /* Ações ficam colapsadas (sem largura) quando ocultas, liberando espaço para o título */
 .playlist-item-actions {
     display: flex;

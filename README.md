@@ -4,7 +4,7 @@
   <img src="doc/icon.png" width="100" height="100" alt="Projetor Igreja">
   <br><br>
   <p>
-    <img src="https://img.shields.io/badge/vers%C3%A3o-3.8.2-blue.svg" alt="Versão">
+    <img src="https://img.shields.io/badge/vers%C3%A3o-3.8.3-blue.svg" alt="Versão">
     <a href="https://chromewebstore.google.com/detail/projetor-igreja/enfkidalhbngabdajoohllaoghhpgfgg" target="_blank"><img src="https://img.shields.io/badge/Chrome%20Web%20Store-Instalar%20Extens%C3%A3o-4285F4?style=flat&logo=googlechrome&logoColor=white" alt="Chrome Web Store"></a>
     <img src="https://img.shields.io/badge/plataforma-Chrome%20Extension-4285F4.svg" alt="Plataforma">
     <img src="https://img.shields.io/badge/HTML5%20|%20CSS3%20|%20JS-Vanilla-F7DF1E.svg" alt="Tecnologias">
@@ -147,7 +147,7 @@ Ideal para testes locais, congregações sem acesso frequente à internet ou des
 
 > 🎥 Prefere assistir? Veja o [**vídeo de instalação manual completo**](https://youtu.be/UQUzIZWk8N4) no YouTube.
 
-1. **Baixe o pacote:** Na lateral direita da página, procure pela seção **Releases**. Clique na versão mais recente e faça o download do arquivo `projetor_igreja_v3.8.2.zip`. Após baixar, extraia os arquivos em uma pasta permanente no seu computador.
+1. **Baixe o pacote:** Na lateral direita da página, procure pela seção **Releases**. Clique na versão mais recente e faça o download do arquivo `projetor_igreja_v3.8.3.zip`. Após baixar, extraia os arquivos em uma pasta permanente no seu computador.
 2. **Acesse as Extensões:** Abra o seu navegador (Chrome/Edge/Brave), digite na barra de endereços `chrome://extensions/` e pressione **Enter**.
 3. **Modo do Desenvolvedor:** No canto superior direito, ative a chave **"Modo do desenvolvedor"** (Developer mode).
 4. **Carregar a Extensão:** Clique no botão **"Carregar sem compactação"** (Load unpacked) no canto superior esquerdo.

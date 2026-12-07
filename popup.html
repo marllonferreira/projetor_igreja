@@ -98,7 +98,7 @@
             <!-- Volume (layout em linha única: título + mute + slider + %) -->
             <div class="volume-section" id="volumeSection">
                 <div class="volume-row">
-                    <span class="volume-inline-label">🔊 Vol</span>
+                    <span class="volume-inline-label">Vol</span>
                     <button id="btnMute" title="Ativar / Desativar Áudio">🔊</button>
                     <input type="range" id="volumeSlider" min="0" max="100" value="100">
                     <span id="volumeLabel">100%</span>
@@ -117,7 +117,7 @@
                     <span>Anúncio no telão (Silenciado & Pulando...)</span>
                 </div>
                 <div id="videoTitleLabel"
-                    style="font-size: 10px; color: #aaa; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;">
+                    style="font-size: 10.5px; font-weight: 500; color: var(--muted); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;">
                     Nenhum vídeo carregado</div>
                 <div class="volume-row">
                     <input type="range" id="progressSlider" min="0" max="100" value="0" style="pointer-events: none;">
@@ -215,7 +215,7 @@
                 </button>
             </div>
             <button class="btn btn-enviar" id="midiaLimparTudo"
-                style="width: 100%; padding: 6px; font-size: 11px; margin-bottom: 10px; background: linear-gradient(135deg, #c0392b, #922b21); border-color: #922b21; margin-top: -4px;">
+                style="display: none; width: 100%; padding: 6px; font-size: 11px; margin-bottom: 10px; background: linear-gradient(135deg, #c0392b, #922b21); border-color: #922b21; margin-top: -4px;">
                 <span class="btn-icon">🗑️</span>
                 <span>Limpar Todas as Imagens</span>
             </button>
@@ -225,10 +225,10 @@
             <input type="file" id="midiaFolderInput" accept="image/*" webkitdirectory multiple style="display:none;">
 
             <!-- Galeria de Miniaturas -->
-            <div class="midia-gallery" id="midiaGallery"></div>
+            <div class="midia-gallery" id="midiaGallery" style="display: none;"></div>
 
             <!-- Controles -->
-            <div class="midia-controls">
+            <div class="midia-controls" id="midiaControls" style="display: none;">
                 <!-- Navegação -->
                 <div class="ctrl-row">
                     <span class="ctrl-label">Nav.</span>
@@ -487,9 +487,9 @@
 
         <div id="config-midia" class="tab-content config-tab-content" style="padding-top: 6px; margin-bottom: 6px;">
             <div class="checkbox-label">
-                <input type="checkbox" id="prefMemorizarMidia" checked>
+                <input type="checkbox" id="prefMemorizarMidia">
                 <span>Memorizar imagens ao fechar o navegador <span class="info-icon"
-                        title="Salva os caminhos das imagens e vídeos locais para que ainda estejam na lista quando você abrir o Chrome novamente.">?</span></span>
+                        title="Salva as imagens carregadas para que ainda estejam na lista quando você abrir o Chrome novamente.">?</span></span>
             </div>
             <div style="font-size: 11px; color: var(--muted); margin-top: 6px;">
                 *O navegador sempre abre a última pasta usada por padrão ao selecionar arquivos, conforme diretriz de
